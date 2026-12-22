@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دار اللؤلؤة للحلويات | أفخر الحلويات البحرينية الأصيلة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#061A14',
+            emeraldRich: '#0A281F',
+            emeraldSoft: '#123A2D',
+            goldMain: '#C9A050',
+            goldLight: '#E8C983',
+            goldDark: '#9B752E',
+            ivoryBase: '#FBF7F0',
+            ivoryWarm: '#F3ECE0',
+            inkDark: '#12221C',
+            pistachio: '#4A6B44',
+          },
+          fontFamily: {
+            serif: ['Amiri', 'Georgia', 'serif'],
+            sans: ['Tajawal', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            gold: '0 20px 50px -12px rgba(201, 160, 80, 0.28)',
+            luxury: '0 24px 60px -18px rgba(6, 26, 20, 0.25)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="antialiased selection:bg-goldMain selection:text-emeraldDeep">
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Preloader -->
+  <div id="preloader" aria-hidden="true">
+    <div class="relative flex items-center justify-center mb-4">
+      <div class="loader-ring"></div>
+      <div class="absolute w-3 h-3 rounded-full bg-goldLight shadow-[0_0_16px_#E8C983]"></div>
+    </div>
+    <p class="font-display text-2xl text-goldLight tracking-wide">دار اللؤلؤة للحلويات</p>
+    <p class="text-xs text-ivoryBase/60 mt-1 tracking-widest">المحرق · مملكة البحرين</p>
+  </div>
+
+  <!-- Header / Navbar -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 py-4 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#hero" class="flex items-center gap-3 group shrink-0">
+        <div class="w-11 h-11 rounded-full border border-goldMain/60 bg-emeraldDeep/80 flex items-center justify-center shadow-gold transition-transform duration-500 group-hover:rotate-12">
+          <svg viewBox="0 0 40 40" class="w-6 h-6 text-goldLight" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M20 4L25 14L36 16L28 24L30 35L20 30L10 35L12 24L4 16L15 14L20 4Z" stroke-linejoin="round" fill="rgba(201,160,80,0.16)" />
+            <circle cx="20" cy="20" r="4" fill="#E8C983" stroke="none" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="font-display text-xl sm:text-2xl font-bold text-ivoryBase block">دار اللؤلؤة</span>
+          <span class="text-[11px] text-goldLight/85 tracking-wider block -mt-0.5">للحلويات البحرينية الفاخرة</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-ivoryBase/90">
+        <a href="#collections" class="hover:text-goldLight transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-px after:bg-goldLight hover:after:w-full after:transition-all">تشكيلاتنا</a>
+        <a href="#box-builder" class="hover:text-goldLight transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-px after:bg-goldLight hover:after:w-full after:transition-all">صمّم صندوقك</a>
+        <a href="#heritage" class="hover:text-goldLight transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-px after:bg-goldLight hover:after:w-full after:transition-all">حكايتنا</a>
+        <a href="#reviews" class="hover:text-goldLight transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-px after:bg-goldLight hover:after:w-full after:transition-all">آراء عملائنا</a>
+        <a href="#branches" class="hover:text-goldLight transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-px after:bg-goldLight hover:after:w-full after:transition-all">فروعنا</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <button id="fav-filter-btn" type="button" title="المفضلة" class="relative w-10 h-10 rounded-full border border-goldMain/35 bg-emeraldDeep/60 text-ivoryBase hover:border-goldLight hover:text-goldLight flex items-center justify-center transition-all">
+          <i data-lucide="heart" class="w-4 h-4"></i>
+          <span id="fav-count" class="hidden absolute -top-1 -left-1 min-w-[18px] h-[18px] px-1 rounded-full bg-goldMain text-emeraldDeep text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <button id="open-cart-btn" type="button" class="relative flex items-center gap-2 px-4 py-2.5 rounded-full border border-goldMain/50 bg-emeraldDeep/80 text-goldLight hover:bg-goldMain hover:text-emeraldDeep transition-all font-medium text-sm shadow-gold">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">السلة</span>
+          <span id="cart-count" class="min-w-[20px] h-5 px-1.5 rounded-full bg-goldLight text-emeraldDeep text-xs font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="القائمة" class="lg:hidden w-10 h-10 rounded-full border border-goldMain/35 bg-emeraldDeep/60 text-ivoryBase flex items-center justify-center">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden mt-3 mx-auto max-w-7xl rounded-2xl border border-goldMain/25 bg-emeraldDeep/95 backdrop-blur-lg p-5 space-y-3 text-ivoryBase shadow-luxury">
+      <a href="#collections" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-emeraldSoft hover:text-goldLight transition">تشكيلاتنا الفاخرة</a>
+      <a href="#box-builder" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-emeraldSoft hover:text-goldLight transition">صمّم صندوق ضيافتك</a>
+      <a href="#heritage" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-emeraldSoft hover:text-goldLight transition">حكايتنا منذ ١٩٨٥</a>
+      <a href="#reviews" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-emeraldSoft hover:text-goldLight transition">آراء عملائنا</a>
+      <a href="#branches" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-emeraldSoft hover:text-goldLight transition">فروعنا في البحرين</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative min-h-[100svh] flex items-center bg-emeraldDeep overflow-hidden pt-24 pb-16">
+    <!-- Background Photography with Parallax -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="images/hero-bahraini-sweets.jpg"
+        alt="تشكيلة الحلويات البحرينية الملكية"
+        class="w-full h-full object-cover object-center hero-bg-img opacity-55"
+      />
+      <div class="absolute inset-0 bg-gradient-to-l from-emeraldDeep via-emeraldDeep/80 to-emeraldDeep/35"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep via-transparent to-emeraldDeep/55"></div>
+    </div>
+
+    <!-- Ambient Golden Saffron Particles Canvas -->
+    <canvas id="gold-particles" class="absolute inset-0 z-10 pointer-events-none"></canvas>
+
+    <!-- Hero Content -->
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-8 w-full">
+      <div class="max-w-2xl">
+        <div class="hero-fade hero-delay-1 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-goldMain/45 bg-emeraldRich/70 backdrop-blur-md text-goldLight text-xs sm:text-sm font-medium mb-6">
+          <span class="w-2 h-2 rounded-full bg-goldLight animate-pulse"></span>
+          <span>صُنعت يدوياً بكل شغف في المحرق والمنامة منذ ١٩٨٥</span>
+        </div>
+
+        <h1 class="hero-fade hero-delay-2 font-display text-4xl sm:text-6xl lg:text-[4.5rem] font-bold text-ivoryBase leading-[1.18] mb-6">
+          أصالة المذاق البحريني
+          <span class="block text-gold-gradient mt-1">بفخامة تليق بضيافتك</span>
+        </h1>
+
+        <p class="hero-fade hero-delay-3 text-base sm:text-lg text-ivoryBase/80 leading-relaxed mb-9 max-w-xl">
+          ننتقي لكم أجود خيوط الزعفران والهيل الأخضر والفستق العنتابي وماء الورد البحريني لنبدع حلوى تُطهى يومياً على نار هادئة وتصل طازجة إلى باب منزلك في جميع محافظات مملكة البحرين.
+        </p>
+
+        <div class="hero-fade hero-delay-4 flex flex-wrap items-center gap-4">
+          <a href="#collections" class="btn-gold px-8 py-4 rounded-full font-bold text-sm sm:text-base inline-flex items-center gap-2.5">
+            <span>تصفّح التشكيلة</span>
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </a>
+          <a href="#box-builder" class="px-7 py-4 rounded-full border border-goldMain/50 bg-emeraldDeep/40 backdrop-blur-sm text-ivoryBase hover:border-goldLight hover:text-goldLight transition-all font-medium text-sm sm:text-base inline-flex items-center gap-2">
+            <i data-lucide="gift" class="w-4 h-4 text-goldLight"></i>
+            <span>صمّم صندوق ضيافتك</span>
+          </a>
+        </div>
+
+        <!-- Mini Trust Strip -->
+        <div class="hero-fade hero-delay-4 mt-12 pt-8 border-t border-goldMain/20 grid grid-cols-3 gap-4 max-w-lg">
+          <div>
+            <p class="font-display text-2xl sm:text-3xl font-bold text-goldLight">ساعة ونصف</p>
+            <p class="text-xs text-ivoryBase/65 mt-0.5">توصيل سريع ومبرد</p>
+          </div>
+          <div class="border-r border-goldMain/20 pr-4">
+            <p class="font-display text-2xl sm:text-3xl font-bold text-goldLight">١٠٠٪</p>
+            <p class="text-xs text-ivoryBase/65 mt-0.5">مكونات طبيعية فاخرة</p>
+          </div>
+          <div class="border-r border-goldMain/20 pr-4">
+            <p class="font-display text-2xl sm:text-3xl font-bold text-goldLight">٤.٩ / ٥</p>
+            <p class="text-xs text-ivoryBase/65 mt-0.5">تقييم أكثر من ٥٠٠٠ عميل</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Quality Badge (Desktop) -->
+    <div class="hidden xl:flex flex-col items-center justify-center absolute left-14 bottom-24 z-20 w-36 h-36 rounded-full border border-goldMain/50 bg-emeraldDeep/70 backdrop-blur-md shadow-gold float-soft text-center p-3">
+      <i data-lucide="award" class="w-6 h-6 text-goldLight mb-1"></i>
+      <span class="font-display text-lg font-bold text-ivoryBase leading-none">توصيل مجاني</span>
+      <span class="text-[11px] text-goldLight/90 mt-1.5">للطلبات فوق ٢٥ د.ب</span>
+    </div>
+
+    <!-- Scroll Cue -->
+    <a href="#marquee-section" aria-label="الانتقال للأسفل" class="hidden sm:flex absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex-col items-center gap-1.5 text-goldLight/75 hover:text-goldLight transition">
+      <span class="text-[11px] tracking-widest">اكتشف المزيد</span>
+      <i data-lucide="chevron-down" class="w-5 h-5 animate-bounce"></i>
+    </a>
+  </section>
+
+  <!-- Animated Luxury Marquee Ribbon -->
+  <section id="marquee-section" class="bg-goldMain text-emeraldDeep py-3.5 overflow-hidden border-y border-goldLight/60 marquee-wrapper">
+    <div class="marquee-track flex items-center gap-10 font-bold text-sm sm:text-base whitespace-nowrap">
+      <!-- Track set 1 -->
+      <span class="inline-flex items-center gap-3"><i data-lucide="sparkles" class="w-4 h-4"></i> زعفران نقين فاخر</span>
+      <span class="inline-flex items-center gap-3"><i data-lucide="sparkles" class="w-4 h-4"></i> حلوى بحرينية ساخنة يومياً</span>
+      <span class="inline-flex items-center gap-3"><i data-lucide="sparkles" class="w-4 h-4"></i> فستق عنتابي محمص طازج</span>
+      <span class="inline-flex items-center gap-3"><i data-lucide="sparkles" class="w-4 h-4"></i> ماء ورد الجبل الأخضر</span>
+      <span class="inline-flex items-center gap-3"><i data-lucide="sparkles" class="w-4 h-4"></i> دبس تمر خلاص بحريني</span>
+      <span class="inline-flex items-center gap-3"><i data-lucide="sparkles" class="w-4 h-4"></i> تغليف ملكي للإهداء والمناسبات</span>
+      <span class="inline-flex items-center gap-3"><i data-lucide="sparkles" class="w-4 h-4"></i> توصيل مبرد لجميع مناطق البحرين</span>
+      <!-- Track set 2 (duplicate for seamless loop) -->
+      <span class="inline-flex items-center gap-3"><i data-lucide="sparkles" class="w-4 h-4"></i> زعفران نقين فاخر</span>
+      <span class="inline-flex items-center gap-3"><i data-lucide="sparkles" class="w-4 h-4"></i> حلوى بحرينية ساخنة يومياً</span>
+      <span class="inline-flex items-center gap-3"><i data-lucide="sparkles" class="w-4 h-4"></i> فستق عنتابي محمص طازج</span>
+      <span class="inline-flex items-center gap-3"><i data-lucide="sparkles" class="w-4 h-4"></i> ماء ورد الجبل الأخضر</span>
+      <span class="inline-flex items-center gap-3"><i data-lucide="sparkles" class="w-4 h-4"></i> دبس تمر خلاص بحريني</span>
+      <span class="inline-flex items-center gap-3"><i data-lucide="sparkles" class="w-4 h-4"></i> تغليف ملكي للإهداء والمناسبات</span>
+      <span class="inline-flex items-center gap-3"><i data-lucide="sparkles" class="w-4 h-4"></i> توصيل مبرد لجميع مناطق البحرين</span>
+    </div>
+  </section>
+
+  <!-- Collections / Products Showcase -->
+  <section id="collections" class="py-20 sm:py-28 px-4 sm:px-8 bg-ivoryBase relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-72 h-72 rounded-full bg-goldMain/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-emeraldDeep/5 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="inline-block text-xs font-bold tracking-[0.2em] text-goldDark uppercase mb-3">قائمة الحلويات المختارة</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-emeraldDeep mb-4">روائعنا المصنوعة بعناية</h2>
+        <div class="w-20 h-0.5 bg-gradient-to-l from-transparent via-goldMain to-transparent mx-auto mb-4"></div>
+        <p class="text-inkDark/70 text-sm sm:text-base leading-relaxed">
+          اختر من بين أشهى الأصناف البحرينية والشرقية المحضّرة يومياً بأجود المكونات الطبيعية. اضغط على أي صنف لاختيار الوزن أو إضافته إلى السلة.
+        </p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12 reveal reveal-delay-1" id="category-tabs">
+        <button data-category="all" class="filter-tab active px-5 py-2.5 rounded-full border border-emeraldDeep/15 bg-white text-sm font-medium text-emeraldDeep hover:border-goldMain">الكل</button>
+        <button data-category="halwa" class="filter-tab px-5 py-2.5 rounded-full border border-emeraldDeep/15 bg-white text-sm font-medium text-emeraldDeep hover:border-goldMain">الحلوى البحرينية</button>
+        <button data-category="oriental" class="filter-tab px-5 py-2.5 rounded-full border border-emeraldDeep/15 bg-white text-sm font-medium text-emeraldDeep hover:border-goldMain">البقلاوة والكنافة</button>
+        <button data-category="traditional" class="filter-tab px-5 py-2.5 rounded-full border border-emeraldDeep/15 bg-white text-sm font-medium text-emeraldDeep hover:border-goldMain">الشعبيات والتمر</button>
+        <button data-category="boxes" class="filter-tab px-5 py-2.5 rounded-full border border-emeraldDeep/15 bg-white text-sm font-medium text-emeraldDeep hover:border-goldMain">صناديق الضيافة</button>
+      </div>
+
+      <!-- Active Favorites Notice -->
+      <div id="fav-mode-banner" class="hidden mb-8 max-w-xl mx-auto px-5 py-3 rounded-2xl bg-emeraldDeep text-ivoryBase text-sm flex items-center justify-between">
+        <span class="flex items-center gap-2"><i data-lucide="heart" class="w-4 h-4 text-goldLight fill-goldLight"></i> يتم عرض الأصناف المفضلة لديك فقط</span>
+        <button id="clear-fav-mode" type="button" class="text-goldLight underline text-xs hover:text-white">عرض الكل</button>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+      <!-- Empty State -->
+      <div id="empty-products" class="hidden text-center py-16">
+        <i data-lucide="heart-off" class="w-10 h-10 text-goldDark/60 mx-auto mb-3"></i>
+        <p class="font-display text-2xl text-emeraldDeep mb-1">لا توجد أصناف مطابقة حالياً</p>
+        <p class="text-sm text-inkDark/60">جرّب اختيار تصنيف آخر أو عرض جميع التشكيلات.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Custom Gift Box Builder -->
+  <section id="box-builder" class="py-20 sm:py-28 px-4 sm:px-8 bg-emeraldDeep text-ivoryBase relative overflow-hidden">
+    <div class="absolute inset-0 islamic-pattern opacity-40 pointer-events-none"></div>
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-goldMain/10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="inline-block text-xs font-bold tracking-[0.2em] text-goldLight uppercase mb-3">تجربة إهداء مخصصة</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-ivoryBase mb-4">صمّم صندوق ضيافتك الملكي</h2>
+        <div class="w-20 h-0.5 bg-gradient-to-l from-transparent via-goldLight to-transparent mx-auto mb-4"></div>
+        <p class="text-ivoryBase/75 text-sm sm:text-base leading-relaxed">
+          اختر حجم الصندوق ثم انتقِ نكهاتك المفضلة وأضف عبارة إهداء خاصة لتُطبع على بطاقة مذهّبة أنيقة.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Builder Controls -->
+        <div class="lg:col-span-7 space-y-8 reveal">
+          <!-- Step 1: Box Size -->
+          <div class="rounded-3xl border border-goldMain/25 bg-emeraldRich/70 backdrop-blur-sm p-6 sm:p-7">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-8 h-8 rounded-full bg-goldMain text-emeraldDeep font-bold flex items-center justify-center text-sm">١</span>
+              <h3 class="font-display text-2xl text-goldLight">اختر حجم الصندوق</h3>
+            </div>
+            <div id="box-sizes-container" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+          </div>
+
+          <!-- Step 2: Flavors -->
+          <div class="rounded-3xl border border-goldMain/25 bg-emeraldRich/70 backdrop-blur-sm p-6 sm:p-7">
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-goldMain text-emeraldDeep font-bold flex items-center justify-center text-sm">٢</span>
+                <h3 class="font-display text-2xl text-goldLight">انتقِ أصنافك داخل الصندوق</h3>
+              </div>
+              <span id="box-selection-badge" class="text-xs px-3 py-1 rounded-full bg-goldMain/20 text-goldLight border border-goldMain/40 font-medium">0 / 4 أصناف</span>
+            </div>
+            <div id="box-flavors-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Step 3: Card Message -->
+          <div class="rounded-3xl border border-goldMain/25 bg-emeraldRich/70 backdrop-blur-sm p-6 sm:p-7">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-8 h-8 rounded-full bg-goldMain text-emeraldDeep font-bold flex items-center justify-center text-sm">٣</span>
+              <h3 class="font-display text-2xl text-goldLight">بطاقة الإهداء (اختياري)</h3>
+            </div>
+            <input
+              id="gift-card-input"
+              type="text"
+              maxlength="80"
+              placeholder="مثال: كل عام وأنتم بخير.. مع أطيب التمنيات من عائلة أحمد"
+              class="w-full rounded-2xl bg-emeraldDeep/80 border border-goldMain/30 px-4 py-3.5 text-sm text-ivoryBase placeholder:text-ivoryBase/40 focus:outline-none focus:border-goldLight transition"
+            />
+          </div>
+        </div>
+
+        <!-- Live Box Summary -->
+        <div class="lg:col-span-5 reveal reveal-delay-2">
+          <div class="lg:sticky lg:top-24 rounded-3xl border border-goldMain/40 bg-gradient-to-b from-emeraldRich to-emeraldDeep p-6 sm:p-8 shadow-gold">
+            <div class="relative rounded-2xl overflow-hidden mb-6 aspect-[4/3] border border-goldMain/25">
+              <img
+                src="images/royal-gift-box.jpg"
+                alt="معاينة صندوق اللؤلؤة الملكي"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep/85 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 right-4 left-4 flex items-end justify-between">
+                <div>
+                  <p id="summary-box-title" class="font-display text-2xl font-bold text-ivoryBase">الصندوق الذهبي</p>
+                  <p id="summary-box-pieces" class="text-xs text-goldLight">يتسع لـ ٢٤ قطعة فاخرة</p>
+                </div>
+                <span id="summary-box-price" class="font-display text-2xl font-bold text-goldLight">17.000 د.ب</span>
+              </div>
+            </div>
+
+            <!-- Progress bar -->
+            <div class="mb-5">
+              <div class="flex justify-between text-xs text-ivoryBase/75 mb-1.5">
+                <span>اكتمال تنسيق الصندوق</span>
+                <span id="summary-progress-text">0٪</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-emeraldDeep overflow-hidden border border-goldMain/20">
+                <div id="summary-progress-bar" class="h-full w-0 bg-gradient-to-l from-goldLight to-goldMain transition-all duration-500"></div>
+              </div>
+            </div>
+
+            <!-- Selected Slots -->
+            <div class="space-y-2 mb-6" id="summary-slots"></div>
+
+            <!-- Gift Card Preview -->
+            <div id="gift-card-preview-wrap" class="hidden mb-6 rounded-xl border border-goldMain/35 bg-ivoryBase/5 p-3.5 text-center">
+              <p class="text-[11px] text-goldLight/80 mb-1">معاينة عبارة البطاقة المذهّبة</p>
+              <p id="gift-card-preview-text" class="font-display text-lg text-ivoryBase"></p>
+            </div>
+
+            <button id="add-custom-box-btn" type="button" class="btn-gold w-full py-4 rounded-full font-bold text-base flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              <span>أضف الصندوق المخصص إلى السلة</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Heritage & Animated Counters -->
+  <section id="heritage" class="py-20 sm:py-28 px-4 sm:px-8 bg-ivoryWarm relative overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Editorial Image Collage -->
+        <div class="lg:col-span-6 relative reveal">
+          <div class="grid grid-cols-12 gap-4 items-end">
+            <div class="col-span-7 rounded-3xl overflow-hidden shadow-luxury border border-goldMain/25">
+              <img
+                src="images/halwa-royal.jpg"
+                alt="الحلوى البحرينية التقليدية بالزعفران"
+                class="w-full h-72 sm:h-96 object-cover hover:scale-105 transition-transform duration-700"
+              />
+            </div>
+            <div class="col-span-5 space-y-4">
+              <div class="rounded-3xl bg-emeraldDeep text-ivoryBase p-5 text-center shadow-gold border border-goldMain/35">
+                <p class="font-display text-4xl font-bold text-goldLight">١٩٨٥</p>
+                <p class="text-xs text-ivoryBase/80 mt-1">عام التأسيس في المحرق</p>
+              </div>
+              <div class="rounded-3xl overflow-hidden shadow-luxury border border-goldMain/25">
+                <img
+                  src="images/khanfaroosh-royal.jpg"
+                  alt="الخنفروش البحريني"
+                  class="w-full h-44 sm:h-52 object-cover hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story Text & Stats -->
+        <div class="lg:col-span-6 reveal reveal-delay-2">
+          <span class="inline-block text-xs font-bold tracking-[0.2em] text-goldDark uppercase mb-3">إرثٌ متوارث عبر الأجيال</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-emeraldDeep leading-tight mb-5">
+            أربعة عقود من الشغف في صناعة الحلويات البحرينية
+          </h2>
+          <p class="text-inkDark/75 text-sm sm:text-base leading-relaxed mb-5">
+            بدأت رحلة «دار اللؤلؤة» من مطبخ عائلي دافئ في قلب المحرق العريقة، حيث كان الجدود يقلّبون قدور النحاس لساعات طويلة حتى تبلغ الحلوى البحرينية قوامها الزمردي اللامع ورائحتها العطرة بالهيل والزعفران.
+          </p>
+          <p class="text-inkDark/75 text-sm sm:text-base leading-relaxed mb-8">
+            واليوم، نواصل الوصفة ذاتها بلمسة عصرية راقية في التغليف والتقديم، لتكون ضيافتكم في الأعراس والمناسبات والعيد شاهدة على الذوق الرفيع وكرم الضيافة البحريني الأصيل.
+          </p>
+
+          <!-- Craft Pillars -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-9">
+            <div class="flex items-start gap-3 p-4 rounded-2xl bg-white/85 border border-goldMain/20">
+              <div class="w-10 h-10 rounded-xl bg-emeraldDeep text-goldLight flex items-center justify-center shrink-0">
+                <i data-lucide="flame" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-emeraldDeep text-sm">طهي يومي طازج</h4>
+                <p class="text-xs text-inkDark/65 mt-0.5">نُحضر كل دفعة فجراً لتصلك دافئة وبنكهتها الكاملة.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 rounded-2xl bg-white/85 border border-goldMain/20">
+              <div class="w-10 h-10 rounded-xl bg-emeraldDeep text-goldLight flex items-center justify-center shrink-0">
+                <i data-lucide="leaf" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-emeraldDeep text-sm">مكونات طبيعية نقية</h4>
+                <p class="text-xs text-inkDark/65 mt-0.5">بدون مواد حافظة أو ألوان صناعية، سمن بلدي وزعفران أصلي.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Animated Counters -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-goldMain/30" id="stats-section">
+            <div>
+              <p class="font-display text-3xl sm:text-4xl font-bold text-emeraldDeep"><span class="counter" data-target="41">0</span>+</p>
+              <p class="text-xs text-inkDark/70 mt-1">عاماً من الإرث</p>
+            </div>
+            <div>
+              <p class="font-display text-3xl sm:text-4xl font-bold text-emeraldDeep"><span class="counter" data-target="1500">0</span>+</p>
+              <p class="text-xs text-inkDark/70 mt-1">قطعة تُحضر يومياً</p>
+            </div>
+            <div>
+              <p class="font-display text-3xl sm:text-4xl font-bold text-emeraldDeep"><span class="counter" data-target="3">0</span></p>
+              <p class="text-xs text-inkDark/70 mt-1">فروع في المملكة</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="reviews" class="py-20 sm:py-24 px-4 sm:px-8 bg-ivoryBase">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+        <div>
+          <span class="inline-block text-xs font-bold tracking-[0.2em] text-goldDark uppercase mb-2">ثقة ضيوفنا</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-emeraldDeep">ماذا يقول عملاؤنا في البحرين</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="prev-review-btn" type="button" aria-label="السابق" class="w-11 h-11 rounded-full border border-emeraldDeep/20 hover:border-goldMain hover:bg-emeraldDeep hover:text-goldLight flex items-center justify-center transition">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+          <button id="next-review-btn" type="button" aria-label="التالي" class="w-11 h-11 rounded-full border border-emeraldDeep/20 hover:border-goldMain hover:bg-emeraldDeep hover:text-goldLight flex items-center justify-center transition">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal reveal-delay-1"></div>
+    </div>
+  </section>
+
+  <!-- Branches & Footer -->
+  <footer id="branches" class="bg-emeraldDeep text-ivoryBase pt-20 pb-10 px-4 sm:px-8 relative overflow-hidden">
+    <div class="absolute inset-0 islamic-pattern opacity-30 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+      <!-- Branches Cards -->
+      <div class="mb-16 reveal">
+        <div class="text-center max-w-xl mx-auto mb-10">
+          <span class="text-xs font-bold tracking-[0.2em] text-goldLight uppercase">زورونا في فروعنا</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">أقرب إليك في أرجاء المملكة</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="rounded-3xl border border-goldMain/25 bg-emeraldRich/75 p-6 hover:border-goldLight/60 transition-all">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-full bg-goldMain/15 text-goldLight flex items-center justify-center">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-goldLight">فرع المحرق (الرئيسي)</h3>
+            </div>
+            <p class="text-sm text-ivoryBase/80 leading-relaxed">سوق القيصرية التراثي، شارع الشيخ حمد، المحرق</p>
+            <p class="text-xs text-ivoryBase/60 mt-3 flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-goldLight"></i> يومياً: ٨:٠٠ صباحاً – ١١:٠٠ مساءً</p>
+          </div>
+          <div class="rounded-3xl border border-goldMain/25 bg-emeraldRich/75 p-6 hover:border-goldLight/60 transition-all">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-full bg-goldMain/15 text-goldLight flex items-center justify-center">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-goldLight">فرع المنامة – السيف</h3>
+            </div>
+            <p class="text-sm text-ivoryBase/80 leading-relaxed">شارع الشيخ خليفة بن سلمان، ضاحية السيف، المنامة</p>
+            <p class="text-xs text-ivoryBase/60 mt-3 flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-goldLight"></i> يومياً: ١٠:٠٠ صباحاً – ١٢:٠٠ منتصف الليل</p>
+          </div>
+          <div class="rounded-3xl border border-goldMain/25 bg-emeraldRich/75 p-6 hover:border-goldLight/60 transition-all">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-full bg-goldMain/15 text-goldLight flex items-center justify-center">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-goldLight">فرع الرفاع – البوكوارة</h3>
+            </div>
+            <p class="text-sm text-ivoryBase/80 leading-relaxed">شارع البوكوارة التجاري، مجمع اللؤلؤة بلازا، الرفاع</p>
+            <p class="text-xs text-ivoryBase/60 mt-3 flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-goldLight"></i> يومياً: ٩:٠٠ صباحاً – ١١:٣٠ مساءً</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Newsletter & Footer Links -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-goldMain/20">
+        <div class="lg:col-span-5">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full border border-goldMain/60 flex items-center justify-center text-goldLight">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="font-display text-2xl font-bold">دار اللؤلؤة للحلويات</p>
+              <p class="text-[11px] text-goldLight/80">تراث بحريني يُهدى بفخامة</p>
+            </div>
+          </div>
+          <p class="text-sm text-ivoryBase/70 leading-relaxed max-w-sm">
+            نشترك معكم في أجمل اللحظات البحرينية بتشكيلات حصرية من الحلويات الشرقية والشعبية المُعدة يدوياً بأعلى معايير الجودة والضيافة.
+          </p>
+          <p class="text-sm text-goldLight mt-4 font-medium" dir="ltr">+973 1700 2480 · hello@daralluluah.bh</p>
+        </div>
+
+        <div class="lg:col-span-3 space-y-2.5 text-sm">
+          <h4 class="font-bold text-goldLight mb-3">روابط سريعة</h4>
+          <a href="#collections" class="block text-ivoryBase/75 hover:text-goldLight transition">قائمة الحلويات</a>
+          <a href="#box-builder" class="block text-ivoryBase/75 hover:text-goldLight transition">صمّم صندوق ضيافتك</a>
+          <a href="#heritage" class="block text-ivoryBase/75 hover:text-goldLight transition">حكايتنا منذ ١٩٨٥</a>
+          <a href="#reviews" class="block text-ivoryBase/75 hover:text-goldLight transition">آراء العملاء</a>
+        </div>
+
+        <div class="lg:col-span-4">
+          <h4 class="font-bold text-goldLight mb-3 text-sm">اشترك في عروض المناسبات والأعياد</h4>
+          <p class="text-xs text-ivoryBase/65 mb-4">كن أول من يعلم بإصدارات رمضان والعيد والصناديق الموسمية المحدودة.</p>
+          <form id="newsletter-form" class="flex gap-2">
+            <input
+              id="newsletter-email"
+              type="email"
+              required
+              placeholder="بريدك الإلكتروني"
+              class="flex-1 rounded-full bg-emeraldRich border border-goldMain/35 px-4 py-2.5 text-sm text-ivoryBase placeholder:text-ivoryBase/40 focus:outline-none focus:border-goldLight"
+            />
+            <button type="submit" class="btn-gold px-5 py-2.5 rounded-full text-sm font-bold shrink-0">اشترك</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ivoryBase/55">
+        <p>© ٢٠٢٦ دار اللؤلؤة للحلويات – جميع الحقوق محفوظة · مملكة البحرين</p>
+        <p>الأسعار شاملة الضريبة بالدينار البحريني (د.ب)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Quick-View Modal -->
+  <div id="product-modal" class="modal-overlay fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="modal-panel relative w-full max-w-3xl bg-ivoryBase rounded-3xl overflow-hidden shadow-luxury border border-goldMain/30 grid grid-cols-1 md:grid-cols-2 max-h-[92vh] overflow-y-auto">
+      <button id="close-product-modal" type="button" aria-label="إغلاق" class="absolute top-4 left-4 z-10 w-10 h-10 rounded-full bg-emeraldDeep/80 text-ivoryBase hover:bg-goldMain hover:text-emeraldDeep flex items-center justify-center transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="relative bg-emeraldDeep min-h-[260px]">
+        <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
+        <span id="modal-badge" class="absolute top-4 right-4 px-3 py-1 rounded-full bg-emeraldDeep/85 border border-goldMain/50 text-goldLight text-xs font-medium"></span>
+      </div>
+
+      <div class="p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <p id="modal-category" class="text-xs font-bold text-goldDark tracking-wider mb-1"></p>
+          <h3 id="modal-title" class="font-display text-3xl font-bold text-emeraldDeep mb-3"></h3>
+          <p id="modal-desc" class="text-sm text-inkDark/75 leading-relaxed mb-5"></p>
+
+          <div class="mb-5">
+            <p class="text-xs font-bold text-emeraldDeep mb-2">اختر الوزن / الحجم</p>
+            <div id="modal-variants" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div id="modal-ingredients" class="flex flex-wrap gap-1.5 mb-6"></div>
+        </div>
+
+        <div class="pt-4 border-t border-goldMain/25">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <p class="text-xs text-inkDark/60">السعر الإجمالي</p>
+              <p id="modal-price" class="font-display text-3xl font-bold text-emeraldDeep"></p>
+            </div>
+            <div class="flex items-center gap-3 rounded-full border border-emeraldDeep/20 bg-white px-2 py-1">
+              <button id="modal-qty-minus" type="button" class="w-8 h-8 rounded-full hover:bg-ivoryWarm flex items-center justify-center font-bold text-lg">−</button>
+              <span id="modal-qty" class="w-6 text-center font-bold text-sm">1</span>
+              <button id="modal-qty-plus" type="button" class="w-8 h-8 rounded-full hover:bg-ivoryWarm flex items-center justify-center font-bold text-lg">+</button>
+            </div>
+          </div>
+          <button id="modal-add-to-cart" type="button" class="btn-gold w-full py-3.5 rounded-full font-bold text-sm flex items-center justify-center gap-2">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span>إضافة إلى السلة</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div id="cart-drawer" class="modal-overlay fixed inset-0 z-[95] flex justify-end bg-black/65 backdrop-blur-sm">
+    <div class="cart-panel w-full max-w-md bg-ivoryBase h-full shadow-luxury flex flex-col justify-between">
+      <!-- Header -->
+      <div class="p-5 sm:p-6 bg-emeraldDeep text-ivoryBase flex items-center justify-between border-b border-goldMain/30">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-goldLight"></i>
+          <h3 class="font-display text-2xl font-bold">سلة المشتريات</h3>
+        </div>
+        <button id="close-cart-btn" type="button" aria-label="إغلاق السلة" class="w-9 h-9 rounded-full bg-emeraldRich hover:bg-goldMain hover:text-emeraldDeep flex items-center justify-center transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Items -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+      <!-- Footer Summary -->
+      <div class="p-5 sm:p-6 bg-white border-t border-goldMain/25 space-y-4">
+        <div>
+          <label for="governorate-select" class="block text-xs font-bold text-emeraldDeep mb-1.5">منطقة التوصيل داخل البحرين</label>
+          <select id="governorate-select" class="w-full rounded-xl border border-emeraldDeep/20 bg-ivoryBase px-3 py-2.5 text-sm text-emeraldDeep focus:outline-none focus:border-goldMain">
+            <option value="1.500">المحرق (1.500 د.ب)</option>
+            <option value="1.500">المنامة / السيف / الجفير (1.500 د.ب)</option>
+            <option value="2.000">الرفاع / مدينة عيسى / توبلي (2.000 د.ب)</option>
+            <option value="2.000">سار / البديع / الجنبية (2.000 د.ب)</option>
+            <option value="2.500">مدينة حمد / الزلاق / عوالي (2.500 د.ب)</option>
+          </select>
+        </div>
+
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-inkDark/75">
+            <span>المجموع الفرعي</span>
+            <span id="cart-subtotal">0.000 د.ب</span>
+          </div>
+          <div class="flex justify-between text-inkDark/75">
+            <span>رسوم التوصيل المبرد</span>
+            <span id="cart-delivery">0.000 د.ب</span>
+          </div>
+          <p id="free-delivery-hint" class="text-[11px] text-pistachio font-medium"></p>
+          <div class="flex justify-between font-bold text-lg text-emeraldDeep pt-2 border-t border-goldMain/20">
+            <span>الإجمالي</span>
+            <span id="cart-total">0.000 د.ب</span>
+          </div>
+        </div>
+
+        <button id="proceed-checkout-btn" type="button" class="btn-gold w-full py-3.5 rounded-full font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+          <span>إتمام الطلب الآن</span>
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-modal" class="modal-overlay fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="modal-panel relative w-full max-w-lg bg-ivoryBase rounded-3xl p-6 sm:p-8 shadow-luxury border border-goldMain/35 max-h-[92vh] overflow-y-auto">
+      <button id="close-checkout-modal" type="button" aria-label="إغلاق" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-ivoryWarm hover:bg-emeraldDeep hover:text-goldLight flex items-center justify-center transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div id="checkout-form-view">
+        <h3 class="font-display text-3xl font-bold text-emeraldDeep mb-1">بيانات التوصيل</h3>
+        <p class="text-xs text-inkDark/65 mb-5">نموذج طلب تجريبي لمعاينة تجربة الشراء الكاملة.</p>
+        <form id="checkout-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-emeraldDeep mb-1">الاسم الكامل</label>
+            <input id="cust-name" type="text" required placeholder="محمد العلي" class="w-full rounded-xl border border-emeraldDeep/20 bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-goldMain" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-emeraldDeep mb-1">رقم الهاتف (البحرين)</label>
+            <input id="cust-phone" type="tel" required placeholder="+973 3900 0000" dir="ltr" class="w-full rounded-xl border border-emeraldDeep/20 bg-white px-4 py-2.5 text-sm text-right focus:outline-none focus:border-goldMain" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-emeraldDeep mb-1">العنوان (المجمع / الطريق / المبنى)</label>
+            <input id="cust-address" type="text" required placeholder="مجمع ٤٢٨، طريق ٢٨١٩، مبنى ١٤" class="w-full rounded-xl border border-emeraldDeep/20 bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-goldMain" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-emeraldDeep mb-1">طريقة الدفع</label>
+            <div class="grid grid-cols-2 gap-2.5 text-xs font-medium">
+              <label class="flex items-center gap-2 p-3 rounded-xl border border-goldMain bg-goldMain/10 cursor-pointer">
+                <input type="radio" name="payment" value="بنفت باي (BenefitPay)" checked class="accent-emeraldDeep" />
+                <span>بنفت باي</span>
+              </label>
+              <label class="flex items-center gap-2 p-3 rounded-xl border border-emeraldDeep/20 bg-white cursor-pointer">
+                <input type="radio" name="payment" value="الدفع عند الاستلام" class="accent-emeraldDeep" />
+                <span>عند الاستلام</span>
+              </label>
+            </div>
+          </div>
+          <div class="pt-3 flex items-center justify-between text-sm font-bold text-emeraldDeep">
+            <span>المبلغ المطلوب</span>
+            <span id="checkout-total-display" class="font-display text-2xl">0.000 د.ب</span>
+          </div>
+          <button type="submit" class="btn-gold w-full py-3.5 rounded-full font-bold text-sm">تأكيد الطلب التجريبي</button>
+        </form>
+      </div>
+
+      <div id="checkout-success-view" class="hidden text-center py-6">
+        <div class="w-16 h-16 rounded-full bg-emeraldDeep text-goldLight flex items-center justify-center mx-auto mb-4 shadow-gold">
+          <i data-lucide="check" class="w-8 h-8"></i>
+        </div>
+        <h3 class="font-display text-3xl font-bold text-emeraldDeep mb-2">تم استلام طلبك بنجاح!</h3>
+        <p class="text-sm text-inkDark/75 mb-4">رقم الطلب المرجعي: <strong id="order-ref" class="text-emeraldDeep" dir="ltr"></strong></p>
+        <p class="text-xs text-inkDark/65 leading-relaxed mb-6">
+          شكراً لاختيارك دار اللؤلؤة للحلويات. فريقنا في الفرع الأقرب إليك سيباشر تجهيز الحلويات طازجة وتوصيلها مبردة خلال ٩٠ دقيقة.
+        </p>
+        <button id="done-order-btn" type="button" class="btn-gold px-8 py-3 rounded-full font-bold text-sm">العودة إلى المتجر</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
